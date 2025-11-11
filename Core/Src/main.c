@@ -2,7 +2,7 @@
 /**
   ******************************************************************************
   * @file           : main.c
-  * @brief          : Main program body
+  * @brief          : 主程序体
   ******************************************************************************
   * @attention
   *
@@ -18,11 +18,12 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "i2c.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "oled.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -86,17 +87,57 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
+
+  /* 初始化 OLED 屏幕 */
+  OLED_Init();
+
+  /* 显示欢迎信息 */
+  OLED_ShowString(0, 0, "STM32F103C8T6", 16);
+  OLED_ShowString(0, 20, "OLED Driver", 16);
+  OLED_ShowString(0, 40, "Init Success!", 12);
+  OLED_RefreshGram(); // 刷新显存到屏幕
+
+  HAL_Delay(2000); // 显示2秒
 
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  uint32_t count = 0; // 计数器
   while (1)
   {
     /* USER CODE END WHILE */
-    
+
     /* USER CODE BEGIN 3 */
+
+    /* 清屏 */
+    OLED_Clear();
+
+    /* 显示标题 */
+    OLED_ShowString(0, 0, "STM32 OLED Demo", 12);
+
+    /* 显示计数器 */
+    OLED_ShowString(0, 16, "Count:", 16);
+    OLED_ShowNum(56, 16, count, 5, 16);
+
+    /* 画线测试 */
+    OLED_DrawLine(0, 35, 127, 35, 1);
+
+    /* 显示图形 */
+    OLED_DrawCircle(20, 50, 10); // 画圆
+    OLED_Fill(40, 42, 55, 58, 1); // 画矩形
+
+    /* 刷新显示 */
+    OLED_RefreshGram();
+
+    /* 计数器递增 */
+    count++;
+    if (count > 99999)
+      count = 0;
+
+    HAL_Delay(100); // 延时100ms
   }
   /* USER CODE END 3 */
 }
@@ -151,7 +192,7 @@ void SystemClock_Config(void)
 void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
-  /* User can add his own implementation to report the HAL error return state */
+  /* 用户可以添加自己的实现来报告 HAL 错误返回状态 */
   __disable_irq();
   while (1)
   {
@@ -169,8 +210,8 @@ void Error_Handler(void)
 void assert_failed(uint8_t *file, uint32_t line)
 {
   /* USER CODE BEGIN 6 */
-  /* User can add his own implementation to report the file name and line number,
-     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
+  /* 用户可以添加自己的实现来报告文件名和行号，
+     例如：printf("错误的参数值：文件 %s 第 %d 行\r\n", file, line) */
   /* USER CODE END 6 */
 }
 #endif /* USE_FULL_ASSERT */
