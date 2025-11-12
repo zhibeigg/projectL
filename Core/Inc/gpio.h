@@ -2,8 +2,7 @@
 /**
   ******************************************************************************
   * @file    gpio.h
-  * @brief   This file contains all the function prototypes for
-  *          the gpio.c file
+  * @brief   此文件包含 gpio.c 文件的所有函数原型
   ******************************************************************************
   * @attention
   *
@@ -17,7 +16,7 @@
   ******************************************************************************
   */
 /* USER CODE END Header */
-/* Define to prevent recursive inclusion -------------------------------------*/
+/* 防止递归包含 -------------------------------------*/
 #ifndef __GPIO_H__
 #define __GPIO_H__
 
@@ -25,20 +24,20 @@
 extern "C" {
 #endif
 
-/* Includes ------------------------------------------------------------------*/
+/* 包含文件 ------------------------------------------------------------------*/
 #include "main.h"
 
 /* USER CODE BEGIN Includes */
 
 /* USER CODE END Includes */
 
-/* USER CODE BEGIN Private defines */
+/* 私有定义 */
 
 /* USER CODE END Private defines */
 
 void MX_GPIO_Init(void);
 
-/* USER CODE BEGIN Prototypes */
+/* 函数原型 */
 
 /* USER CODE END Prototypes */
 

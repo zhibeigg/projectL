@@ -172,12 +172,9 @@ void OLED_DrawLine(uint8_t x1, uint8_t y1, uint8_t x2, uint8_t y2, uint8_t t)
   */
 void OLED_DrawCircle(uint8_t x, uint8_t y, uint8_t r)
 {
-    int16_t a, b;
-    int16_t di;
-
-    a = 0;
-    b = r;
-    di = 3 - (r << 1);
+    int16_t a = 0;
+    int16_t b = r;
+    int16_t di = 3 - (r << 1);
 
     while (a <= b)
     {
@@ -366,24 +363,50 @@ void OLED_ShowNum(uint8_t x, uint8_t y, uint32_t num, uint8_t len, uint8_t size)
 
 /**
   * @brief  显示汉字
-  * @param  x,y: 起始坐标
+  * @param  x,y: 起始坐标（像素坐标）
   * @param  num: 汉字编号
   * @retval None
+  * @note   16x16汉字，纵向取模
   */
 void OLED_ShowChinese(uint8_t x, uint8_t y, uint8_t num)
 {
-    uint8_t t, adder = 0;
-    for (t = 0; t < 16; t++)
+    uint8_t i, j;
+    uint8_t *pdata = (uint8_t *)&Hzk[num][0];
+
+    // 16x16汉字，纵向取模
+    // 根据用户反馈：上下部分需要交换，且bit顺序需要调整
+
+    for (i = 0; i < 16; i++)  // 16列
     {
-        OLED_SetPos(x, y);
-        OLED_WriteByte(Hzk[num][t], OLED_DATA);
-        adder += 1;
-    }
-    for (t = 0; t < 16; t++)
-    {
-        OLED_SetPos(x, y + 1);
-        OLED_WriteByte(Hzk[num][t + 16], OLED_DATA);
-        adder += 1;
+        // 上半部分（0-7行）- 使用前16字节
+        uint8_t byte_data = pdata[i];
+        for (j = 0; j < 8; j++)
+        {
+            // bit顺序：bit0在上，bit7在下
+            if (byte_data & (1 << j))
+            {
+                OLED_DrawPoint(x + i, y + j, 1);
+            }
+            else
+            {
+                OLED_DrawPoint(x + i, y + j, 0);
+            }
+        }
+
+        // 下半部分（8-15行）- 使用后16字节
+        byte_data = pdata[i + 16];
+        for (j = 0; j < 8; j++)
+        {
+            // bit顺序：bit0在上，bit7在下
+            if (byte_data & (1 << j))
+            {
+                OLED_DrawPoint(x + i, y + 8 + j, 1);
+            }
+            else
+            {
+                OLED_DrawPoint(x + i, y + 8 + j, 0);
+            }
+        }
     }
 }
 

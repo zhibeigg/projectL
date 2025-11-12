@@ -16,44 +16,47 @@
   ******************************************************************************
   */
 /* USER CODE END Header */
-/* Includes ------------------------------------------------------------------*/
+/* 包含文件 ------------------------------------------------------------------*/
 #include "main.h"
 #include "i2c.h"
 #include "gpio.h"
 
-/* Private includes ----------------------------------------------------------*/
+/* 私有包含 ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <string.h>
+
 #include "oled.h"
+#include "buzzer.h"
 /* USER CODE END Includes */
 
-/* Private typedef -----------------------------------------------------------*/
+/* 私有类型定义 -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
 
 /* USER CODE END PTD */
 
-/* Private define ------------------------------------------------------------*/
+/* 私有定义 ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 
 /* USER CODE END PD */
 
-/* Private macro -------------------------------------------------------------*/
+/* 私有宏 -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
 
 /* USER CODE END PM */
 
-/* Private variables ---------------------------------------------------------*/
+/* 私有变量 ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
 
 /* USER CODE END PV */
 
-/* Private function prototypes -----------------------------------------------*/
+/* 私有函数原型 -----------------------------------------------*/
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
 
-/* Private user code ---------------------------------------------------------*/
+/* 私有用户代码 ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
 /* USER CODE END 0 */
@@ -69,41 +72,75 @@ int main(void)
 
   /* USER CODE END 1 */
 
-  /* MCU Configuration--------------------------------------------------------*/
+  /* MCU 配置--------------------------------------------------------*/
 
-  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  /* 复位所有外设，初始化 Flash 接口和 Systick。 */
   HAL_Init();
 
   /* USER CODE BEGIN Init */
 
   /* USER CODE END Init */
 
-  /* Configure the system clock */
+  /* 配置系统时钟 */
   SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
 
   /* USER CODE END SysInit */
 
-  /* Initialize all configured peripherals */
+  /* 初始化所有配置的外设 */
   MX_GPIO_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
+
+  /* 初始化蜂鸣器 */
+  Buzzer_Init();
 
   /* 初始化 OLED 屏幕 */
   OLED_Init();
 
   /* 显示欢迎信息 */
-  OLED_ShowString(0, 0, "STM32F103C8T6", 16);
-  OLED_ShowString(0, 20, "OLED Driver", 16);
-  OLED_ShowString(0, 40, "Init Success!", 12);
-  OLED_RefreshGram(); // 刷新显存到屏幕
+  OLED_ShowString(80, 48, "P", 16);
+  OLED_RefreshGram();
+  HAL_Delay(1);
+  OLED_Clear();
+  OLED_ShowString(70, 42, "PR", 16);
+  OLED_RefreshGram();
+  HAL_Delay(1);
+  OLED_Clear();
+  OLED_ShowString(60, 36, "PRO", 16);
+  OLED_RefreshGram();
+  HAL_Delay(1);
+  OLED_Clear();
+  OLED_ShowString(50, 30, "PROJ", 16);
+  OLED_RefreshGram();
+  HAL_Delay(1);
+  OLED_Clear();
+  OLED_ShowString(40, 24, "PROJE", 16);
+  OLED_RefreshGram();
+  HAL_Delay(1);
+  OLED_Clear();
+  OLED_ShowString(30, 18, "PROJEC", 16);
+  OLED_RefreshGram();
+  HAL_Delay(1);
+  OLED_Clear();
+  OLED_ShowString(20, 12, "PROJECT", 16);
+  OLED_RefreshGram();
+  HAL_Delay(1);
+  OLED_Clear();
+  OLED_ShowString(10, 6, "PROJECT-", 16);
+  OLED_RefreshGram();
+  HAL_Delay(1);
+  OLED_Clear();
+  OLED_ShowString(0, 0, "PROJECT-L", 16);
+  OLED_RefreshGram();
 
-  HAL_Delay(2000); // 显示2秒
+  /* 播放开机音乐 */
+  Buzzer_PlayStartupMusic();
 
   /* USER CODE END 2 */
 
-  /* Infinite loop */
+  /* 无限循环 */
   /* USER CODE BEGIN WHILE */
   uint32_t count = 0; // 计数器
   while (1)
@@ -116,18 +153,39 @@ int main(void)
     OLED_Clear();
 
     /* 显示标题 */
-    OLED_ShowString(0, 0, "STM32 OLED Demo", 12);
+    if (count / 10 % 2 == 0) {
+      char result[20];
+      strcpy(result, "PROJECT-L");
+      for (int i = 0; i < count % 10 / 2; i++) {
+        strcat(result, ".");
+      }
+      OLED_ShowString(0, 0, result, 16);
+    } else {
+      char result[20];
+      strcpy(result, "");
+      for (int i = 0; i < 5 - count % 10 / 2; i++) {
+        strcat(result, ".");
+      }
+      strcat(result, "SUPER-MRC");
+      OLED_ShowString(0, 0, result, 16);
+    }
+    OLED_ShowString(0, 16, "NOW-DC:", 16);
+    OLED_ShowNum(60, 16, 0, 3, 16);
+    OLED_ShowString(85, 16, "%", 16);
+    /* 显示最小阻尼 */
+    OLED_ShowString(0, 32, "MIN-DC:", 16);
+    OLED_ShowNum(60, 32, 0, 3, 16);
+    OLED_ShowString(85, 32, "%", 16);
+    /* 显示最小阻尼 */
+    OLED_ShowString(0, 48, "MAX-DC:", 16);
+    OLED_ShowNum(60, 48, 0, 3, 16);
+    OLED_ShowString(85, 48, "%", 16);
 
-    /* 显示计数器 */
-    OLED_ShowString(0, 16, "Count:", 16);
-    OLED_ShowNum(56, 16, count, 5, 16);
-
-    /* 画线测试 */
-    OLED_DrawLine(0, 35, 127, 35, 1);
-
-    /* 显示图形 */
-    OLED_DrawCircle(20, 50, 10); // 画圆
-    OLED_Fill(40, 42, 55, 58, 1); // 画矩形
+    // /* 每10次计数蜂鸣一次 */
+    // if (count % 10 == 0 && count > 0)
+    // {
+    //   Buzzer_Beep(50);  // 短鸣50ms
+    // }
 
     /* 刷新显示 */
     OLED_RefreshGram();
@@ -143,16 +201,16 @@ int main(void)
 }
 
 /**
-  * @brief System Clock Configuration
-  * @retval None
+  * @brief 系统时钟配置
+  * @retval 无
   */
 void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
 
-  /** Initializes the RCC Oscillators according to the specified parameters
-  * in the RCC_OscInitTypeDef structure.
+  /** 根据 RCC_OscInitTypeDef 结构体中指定的参数
+  * 初始化 RCC 振荡器。
   */
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
@@ -166,7 +224,7 @@ void SystemClock_Config(void)
     Error_Handler();
   }
 
-  /** Initializes the CPU, AHB and APB buses clocks
+  /** 初始化 CPU、AHB 和 APB 总线时钟
   */
   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
@@ -186,8 +244,8 @@ void SystemClock_Config(void)
 /* USER CODE END 4 */
 
 /**
-  * @brief  This function is executed in case of error occurrence.
-  * @retval None
+  * @brief  在发生错误时执行此函数。
+  * @retval 无
   */
 void Error_Handler(void)
 {
@@ -201,11 +259,10 @@ void Error_Handler(void)
 }
 #ifdef USE_FULL_ASSERT
 /**
-  * @brief  Reports the name of the source file and the source line number
-  *         where the assert_param error has occurred.
-  * @param  file: pointer to the source file name
-  * @param  line: assert_param error line source number
-  * @retval None
+  * @brief  报告发生 assert_param 错误的源文件名和行号
+  * @param  file: 指向源文件名的指针
+  * @param  line: assert_param 错误行号
+  * @retval 无
   */
 void assert_failed(uint8_t *file, uint32_t line)
 {

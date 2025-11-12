@@ -17,7 +17,7 @@
   */
 /* USER CODE END Header */
 
-/* Includes ------------------------------------------------------------------*/
+/* 包含文件 ------------------------------------------------------------------*/
 #include "gpio.h"
 
 /* USER CODE BEGIN 0 */
@@ -25,23 +25,23 @@
 /* USER CODE END 0 */
 
 /*----------------------------------------------------------------------------*/
-/* Configure GPIO                                                             */
+/* 配置 GPIO                                                                  */
 /*----------------------------------------------------------------------------*/
 /* USER CODE BEGIN 1 */
 
 /* USER CODE END 1 */
 
-/** Configure pins as
-        * Analog
-        * Input
-        * Output
-        * EVENT_OUT
-        * EXTI
+/** 配置引脚为
+        * 模拟输入
+        * 输入
+        * 输出
+        * 事件输出
+        * 外部中断
 */
 void MX_GPIO_Init(void)
 {
 
-  /* GPIO Ports Clock Enable */
+  /* GPIO 端口时钟使能 */
   __HAL_RCC_GPIOC_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
@@ -50,5 +50,5 @@ void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 2 */
-
+/* 注意：PB5（蜂鸣器）的GPIO配置在 buzzer.c 的 Buzzer_Init() 函数中完成 */
 /* USER CODE END 2 */

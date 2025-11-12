@@ -2,8 +2,7 @@
 /**
   ******************************************************************************
   * @file    i2c.h
-  * @brief   This file contains all the function prototypes for
-  *          the i2c.c file
+  * @brief   此文件包含 i2c.c 文件的所有函数原型
   ******************************************************************************
   * @attention
   *
@@ -17,7 +16,7 @@
   ******************************************************************************
   */
 /* USER CODE END Header */
-/* Define to prevent recursive inclusion -------------------------------------*/
+/* 防止递归包含 -------------------------------------*/
 #ifndef __I2C_H__
 #define __I2C_H__
 
@@ -25,7 +24,7 @@
 extern "C" {
 #endif
 
-/* Includes ------------------------------------------------------------------*/
+/* 包含文件 ------------------------------------------------------------------*/
 #include "main.h"
 
 #define OLED_SLAVER_ADDR (0x3C)
@@ -36,13 +35,13 @@ extern "C" {
 
 extern I2C_HandleTypeDef hi2c1;
 
-/* USER CODE BEGIN Private defines */
+/* 私有定义 */
 
 /* USER CODE END Private defines */
 
 void MX_I2C1_Init(void);
 
-/* USER CODE BEGIN Prototypes */
+/* 函数原型 */
 
 /* USER CODE END Prototypes */
 

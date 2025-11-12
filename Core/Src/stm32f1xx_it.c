@@ -2,7 +2,7 @@
 /**
   ******************************************************************************
   * @file    stm32f1xx_it.c
-  * @brief   Interrupt Service Routines.
+  * @brief   中断服务例程。
   ******************************************************************************
   * @attention
   *
@@ -17,54 +17,54 @@
   */
 /* USER CODE END Header */
 
-/* Includes ------------------------------------------------------------------*/
+/* 包含文件 ------------------------------------------------------------------*/
 #include "main.h"
 #include "stm32f1xx_it.h"
-/* Private includes ----------------------------------------------------------*/
+/* 私有包含 ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /* USER CODE END Includes */
 
-/* Private typedef -----------------------------------------------------------*/
+/* 私有类型定义 -----------------------------------------------------------*/
 /* USER CODE BEGIN TD */
 
 /* USER CODE END TD */
 
-/* Private define ------------------------------------------------------------*/
+/* 私有定义 ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
 
 /* USER CODE END PD */
 
-/* Private macro -------------------------------------------------------------*/
+/* 私有宏 -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
 
 /* USER CODE END PM */
 
-/* Private variables ---------------------------------------------------------*/
+/* 私有变量 ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
 
 /* USER CODE END PV */
 
-/* Private function prototypes -----------------------------------------------*/
+/* 私有函数原型 -----------------------------------------------*/
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
 
-/* Private user code ---------------------------------------------------------*/
+/* 私有用户代码 ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
 /* USER CODE END 0 */
 
-/* External variables --------------------------------------------------------*/
+/* 外部变量 --------------------------------------------------------*/
 
 /* USER CODE BEGIN EV */
 
 /* USER CODE END EV */
 
 /******************************************************************************/
-/*           Cortex-M3 Processor Interruption and Exception Handlers          */
+/*           Cortex-M3 处理器中断和异常处理程序                                */
 /******************************************************************************/
 /**
-  * @brief This function handles Non maskable interrupt.
+  * @brief 此函数处理不可屏蔽中断。
   */
 void NMI_Handler(void)
 {
@@ -79,7 +79,7 @@ void NMI_Handler(void)
 }
 
 /**
-  * @brief This function handles Hard fault interrupt.
+  * @brief 此函数处理硬件故障中断。
   */
 void HardFault_Handler(void)
 {
@@ -94,7 +94,7 @@ void HardFault_Handler(void)
 }
 
 /**
-  * @brief This function handles Memory management fault.
+  * @brief 此函数处理内存管理故障。
   */
 void MemManage_Handler(void)
 {
@@ -109,7 +109,7 @@ void MemManage_Handler(void)
 }
 
 /**
-  * @brief This function handles Prefetch fault, memory access fault.
+  * @brief 此函数处理预取故障，内存访问故障。
   */
 void BusFault_Handler(void)
 {
@@ -124,7 +124,7 @@ void BusFault_Handler(void)
 }
 
 /**
-  * @brief This function handles Undefined instruction or illegal state.
+  * @brief 此函数处理未定义指令或非法状态。
   */
 void UsageFault_Handler(void)
 {
@@ -139,7 +139,7 @@ void UsageFault_Handler(void)
 }
 
 /**
-  * @brief This function handles System service call via SWI instruction.
+  * @brief 此函数通过 SWI 指令处理系统服务调用。
   */
 void SVC_Handler(void)
 {
@@ -152,7 +152,7 @@ void SVC_Handler(void)
 }
 
 /**
-  * @brief This function handles Debug monitor.
+  * @brief 此函数处理调试监视器。
   */
 void DebugMon_Handler(void)
 {
@@ -165,7 +165,7 @@ void DebugMon_Handler(void)
 }
 
 /**
-  * @brief This function handles Pendable request for system service.
+  * @brief 此函数处理系统服务的可挂起请求。
   */
 void PendSV_Handler(void)
 {
@@ -178,7 +178,7 @@ void PendSV_Handler(void)
 }
 
 /**
-  * @brief This function handles System tick timer.
+  * @brief 此函数处理系统滴答定时器。
   */
 void SysTick_Handler(void)
 {
@@ -192,10 +192,10 @@ void SysTick_Handler(void)
 }
 
 /******************************************************************************/
-/* STM32F1xx Peripheral Interrupt Handlers                                    */
-/* Add here the Interrupt Handlers for the used peripherals.                  */
-/* For the available peripheral interrupt handler names,                      */
-/* please refer to the startup file (startup_stm32f1xx.s).                    */
+/* STM32F1xx 外设中断处理程序                                                 */
+/* 在此添加已使用外设的中断处理程序。                                         */
+/* 有关可用的外设中断处理程序名称，                                           */
+/* 请参考启动文件 (startup_stm32f1xx.s)。                                     */
 /******************************************************************************/
 
 /* USER CODE BEGIN 1 */

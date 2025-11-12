@@ -2,8 +2,7 @@
 /**
   ******************************************************************************
   * @file    i2c.c
-  * @brief   This file provides code for the configuration
-  *          of the I2C instances.
+  * @brief   此文件为 I2C 实例提供配置代码
   ******************************************************************************
   * @attention
   *
@@ -17,7 +16,7 @@
   ******************************************************************************
   */
 /* USER CODE END Header */
-/* Includes ------------------------------------------------------------------*/
+/* 包含文件 ------------------------------------------------------------------*/
 #include "i2c.h"
 
 /* USER CODE BEGIN 0 */
@@ -26,7 +25,7 @@
 
 I2C_HandleTypeDef hi2c1;
 
-/* I2C1 init function */
+/* I2C1 初始化函数 */
 void MX_I2C1_Init(void)
 {
 
@@ -67,7 +66,7 @@ void HAL_I2C_MspInit(I2C_HandleTypeDef* i2cHandle)
   /* USER CODE END I2C1_MspInit 0 */
 
     __HAL_RCC_GPIOB_CLK_ENABLE();
-    /**I2C1 GPIO Configuration
+    /**I2C1 GPIO 配置
     PB6     ------> I2C1_SCL
     PB7     ------> I2C1_SDA
     */
@@ -76,7 +75,7 @@ void HAL_I2C_MspInit(I2C_HandleTypeDef* i2cHandle)
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
     HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-    /* I2C1 clock enable */
+    /* I2C1 时钟使能 */
     __HAL_RCC_I2C1_CLK_ENABLE();
   /* USER CODE BEGIN I2C1_MspInit 1 */
 
@@ -92,10 +91,10 @@ void HAL_I2C_MspDeInit(I2C_HandleTypeDef* i2cHandle)
   /* USER CODE BEGIN I2C1_MspDeInit 0 */
 
   /* USER CODE END I2C1_MspDeInit 0 */
-    /* Peripheral clock disable */
+    /* 外设时钟禁用 */
     __HAL_RCC_I2C1_CLK_DISABLE();
 
-    /**I2C1 GPIO Configuration
+    /**I2C1 GPIO 配置
     PB6     ------> I2C1_SCL
     PB7     ------> I2C1_SDA
     */
