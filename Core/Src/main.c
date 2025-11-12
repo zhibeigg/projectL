@@ -20,6 +20,10 @@
 #include "main.h"
 #include "i2c.h"
 #include "gpio.h"
+#include "stm32f1xx.h"
+#include "bsp_debug_usart.h"
+#include "bsp_adc_potentiometer.h"
+#include "bsp_SysTick.h"
 
 /* 私有包含 ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -84,6 +88,14 @@ int main(void)
   /* 配置系统时钟 */
   SystemClock_Config();
 
+  /* 初始化USART1 配置模式为 115200 8-N-1 */
+  DEBUG_USART_Config();
+
+  /* 配置SysTick 为1ms中断一次 */
+  SysTick_Init();
+
+  /* 电位器ADC初始化 */
+  Potentiometer_ADC_Init();
   /* USER CODE BEGIN SysInit */
 
   /* USER CODE END SysInit */
@@ -143,14 +155,19 @@ int main(void)
   /* 无限循环 */
   /* USER CODE BEGIN WHILE */
   uint32_t count = 0; // 计数器
+
+  int maxDc = 0;
+
   while (1)
   {
-    /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
-
     /* 清屏 */
     OLED_Clear();
+
+    const int dc = Potentiometer_ADC_Task();
+
+    if (dc > maxDc) {
+      maxDc = dc;
+    }
 
     /* 显示标题 */
     if (count / 10 % 2 == 0) {
@@ -170,22 +187,18 @@ int main(void)
       OLED_ShowString(0, 0, result, 16);
     }
     OLED_ShowString(0, 16, "NOW-DC:", 16);
-    OLED_ShowNum(60, 16, 0, 3, 16);
+    OLED_ShowNum(60, 16, dc, 3, 16);
     OLED_ShowString(85, 16, "%", 16);
-    /* 显示最小阻尼 */
-    OLED_ShowString(0, 32, "MIN-DC:", 16);
-    OLED_ShowNum(60, 32, 0, 3, 16);
+    /* 显示最大阻尼 */
+    OLED_ShowString(0, 32, "MAX-DC:", 16);
+    OLED_ShowNum(60, 32, maxDc, 3, 16);
     OLED_ShowString(85, 32, "%", 16);
-    /* 显示最小阻尼 */
-    OLED_ShowString(0, 48, "MAX-DC:", 16);
-    OLED_ShowNum(60, 48, 0, 3, 16);
-    OLED_ShowString(85, 48, "%", 16);
 
-    // /* 每10次计数蜂鸣一次 */
-    // if (count % 10 == 0 && count > 0)
-    // {
-    //   Buzzer_Beep(50);  // 短鸣50ms
-    // }
+    /* 计数蜂鸣 */
+    if (count % 100 == 0 && count > 0)
+    {
+      Buzzer_Beep(50);  // 短鸣50ms
+    }
 
     /* 刷新显示 */
     OLED_RefreshGram();
@@ -194,8 +207,6 @@ int main(void)
     count++;
     if (count > 99999)
       count = 0;
-
-    HAL_Delay(100); // 延时100ms
   }
   /* USER CODE END 3 */
 }

@@ -49,6 +49,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     Core/Src/oled.c
     Core/Src/buzzer.c
+    Core/Src/bsp_adc_potentiometer.c
+    Core/Src/bsp_debug_usart.c
+    Core/Src/bsp_SysTick.c
 )
 
 # Add include paths
