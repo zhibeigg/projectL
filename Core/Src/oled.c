@@ -69,11 +69,10 @@ void OLED_DisplayOff(void)
   */
 void OLED_RefreshGram(void)
 {
-    uint8_t i, j;
-    for (i = 0; i < OLED_PAGE; i++)
+    for (uint8_t i = 0; i < OLED_PAGE; i++)
     {
         OLED_SetPos(0, i);
-        for (j = 0; j < OLED_WIDTH; j++)
+        for (uint8_t j = 0; j < OLED_WIDTH; j++)
         {
             OLED_WriteByte(OLED_GRAM[i][j], OLED_DATA);
         }

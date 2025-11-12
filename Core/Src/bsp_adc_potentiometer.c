@@ -112,9 +112,7 @@ void Potentiometer_ADC_Init(void)
 int Potentiometer_ADC_Task(void)
 {
     /* 等待ADCX转化完成　等待时间ms级 */
-    HAL_ADC_PollForConversion(&ADC_InitStruct, 10);
-    OLED_ShowNum(0, 0, 1,5 ,16);
-
+    HAL_ADC_PollForConversion(&ADC_InitStruct, 1);
 
     /* 判断转换完成标志位是否置1 即转换是否完成 */
     if (HAL_IS_BIT_SET(HAL_ADC_GetState(&ADC_InitStruct), HAL_ADC_STATE_EOC_REG))

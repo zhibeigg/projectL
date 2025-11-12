@@ -27,6 +27,7 @@
 
 /* 私有包含 ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdatomic.h>
 #include <string.h>
 
 #include "oled.h"
@@ -115,35 +116,27 @@ int main(void)
   OLED_ShowString(80, 48, "P", 16);
   OLED_RefreshGram();
   HAL_Delay(1);
-  OLED_Clear();
   OLED_ShowString(70, 42, "PR", 16);
   OLED_RefreshGram();
   HAL_Delay(1);
-  OLED_Clear();
   OLED_ShowString(60, 36, "PRO", 16);
   OLED_RefreshGram();
   HAL_Delay(1);
-  OLED_Clear();
   OLED_ShowString(50, 30, "PROJ", 16);
   OLED_RefreshGram();
   HAL_Delay(1);
-  OLED_Clear();
   OLED_ShowString(40, 24, "PROJE", 16);
   OLED_RefreshGram();
   HAL_Delay(1);
-  OLED_Clear();
   OLED_ShowString(30, 18, "PROJEC", 16);
   OLED_RefreshGram();
   HAL_Delay(1);
-  OLED_Clear();
   OLED_ShowString(20, 12, "PROJECT", 16);
   OLED_RefreshGram();
   HAL_Delay(1);
-  OLED_Clear();
   OLED_ShowString(10, 6, "PROJECT-", 16);
   OLED_RefreshGram();
   HAL_Delay(1);
-  OLED_Clear();
   OLED_ShowString(0, 0, "PROJECT-L", 16);
   OLED_RefreshGram();
 
@@ -155,14 +148,13 @@ int main(void)
   /* 无限循环 */
   /* USER CODE BEGIN WHILE */
   uint32_t count = 0; // 计数器
+  uint8_t maxDc = 0; // 最大阻尼力
+  uint8_t change = 0;
 
-  int maxDc = 0;
-
+  /* 清屏 */
+  OLED_Clear();
   while (1)
   {
-    /* 清屏 */
-    OLED_Clear();
-
     const int dc = Potentiometer_ADC_Task();
 
     if (dc > maxDc) {
@@ -170,22 +162,36 @@ int main(void)
     }
 
     /* 显示标题 */
-    if (count / 10 % 2 == 0) {
-      char result[20];
-      strcpy(result, "PROJECT-L");
-      for (int i = 0; i < count % 10 / 2; i++) {
-        strcat(result, ".");
-      }
-      OLED_ShowString(0, 0, result, 16);
-    } else {
+    if (change == 0) {
       char result[20];
       strcpy(result, "");
-      for (int i = 0; i < 5 - count % 10 / 2; i++) {
+      for (int i = 0; i < 5 - count % 10; i++) {
         strcat(result, ".");
       }
       strcat(result, "SUPER-MRC");
+      for (int i = 0; i < count % 10; i++) {
+        strcat(result, ".");
+      }
       OLED_ShowString(0, 0, result, 16);
+      if (count % 10 == 4) {
+        change ++;
+      }
+    } else {
+      char result[20];
+      strcpy(result, "");
+      for (int i = 0; i < count % 10 - 5; i++) {
+        strcat(result, ".");
+      }
+      strcat(result, "SUPER-MRC");
+      for (int i = 0; i < 5 - (count % 10 - 5); i++) {
+        strcat(result, ".");
+      }
+      OLED_ShowString(0, 0, result, 16);
+      if (count % 10 == 9) {
+        change --;
+      }
     }
+
     OLED_ShowString(0, 16, "NOW-DC:", 16);
     OLED_ShowNum(60, 16, dc, 3, 16);
     OLED_ShowString(85, 16, "%", 16);
@@ -194,19 +200,20 @@ int main(void)
     OLED_ShowNum(60, 32, maxDc, 3, 16);
     OLED_ShowString(85, 32, "%", 16);
 
-    /* 计数蜂鸣 */
-    if (count % 100 == 0 && count > 0)
-    {
-      Buzzer_Beep(50);  // 短鸣50ms
-    }
-
     /* 刷新显示 */
     OLED_RefreshGram();
 
+    /* 计数蜂鸣 */
+    // if (count % 100 == 0 && count > 0)
+    // {
+    //   Buzzer_Beep(50);  // 短鸣50ms
+    // }
+
     /* 计数器递增 */
     count++;
-    if (count > 99999)
+    if (count > 99999) {
       count = 0;
+    }
   }
   /* USER CODE END 3 */
 }
