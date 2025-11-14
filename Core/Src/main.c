@@ -19,6 +19,7 @@
 /* 包含文件 ------------------------------------------------------------------*/
 #include "main.h"
 #include "i2c.h"
+#include "i2c2.h"
 #include "gpio.h"
 #include "stm32f1xx.h"
 #include "bsp_debug_usart.h"
@@ -32,6 +33,7 @@
 
 #include "oled.h"
 #include "buzzer.h"
+#include "mpu6050.h"
 /* USER CODE END Includes */
 
 /* 私有类型定义 -----------------------------------------------------------*/
@@ -104,6 +106,7 @@ int main(void)
   /* 初始化所有配置的外设 */
   MX_GPIO_Init();
   MX_I2C1_Init();
+  MX_I2C2_Init();  // 初始化I2C2用于MPU6050
   /* USER CODE BEGIN 2 */
 
   /* 初始化蜂鸣器 */
@@ -143,6 +146,17 @@ int main(void)
   /* 播放开机音乐 */
   Buzzer_PlayStartupMusic();
 
+  /* 扫描I2C2总线查找MPU6050 */
+  Usart_SendString("\r\n正在扫描I2C2总线...\r\n");
+  MPU6050_Scan(&hi2c2);
+
+  /* 初始化MPU6050 */
+  const uint8_t mpu_status = MPU6050_Init(&hi2c2);
+  if(mpu_status != 0)
+  {
+    Usart_SendString("[错误] MPU6050初始化失败！\r\n");
+  }
+
   /* USER CODE END 2 */
 
   /* 无限循环 */
@@ -151,11 +165,41 @@ int main(void)
   uint8_t maxDc = 0; // 最大阻尼力
   uint8_t change = 0;
 
+  /* MPU6050数据变量 */
+  MPU6050_Data_t mpu_data;
+  MPU6050_Physical_t mpu_physical;
+  Usart_SendString("test");
+
   /* 清屏 */
   OLED_Clear();
   while (1)
   {
     const int dc = Potentiometer_ADC_Task();
+
+    if(count % 10 == 0)
+    {
+      MPU6050_ReadData(&hi2c2, &mpu_data);
+      MPU6050_ConvertData(&mpu_data, &mpu_physical);
+
+      // 通过串口打印MPU6050数据
+      char buffer[200];  // 用于格式化字符串
+
+      Usart_SendString("\r\n===== MPU6050数据 =====\r\n");
+      Usart_SendString("加速度计 (g):\r\n");
+      sprintf(buffer, "  X: %.3f  Y: %.3f  Z: %.3f\r\n",
+             mpu_physical.Accel_X, mpu_physical.Accel_Y, mpu_physical.Accel_Z);
+      Usart_SendString(buffer);
+
+      Usart_SendString("陀螺仪 (°/s):\r\n");
+      sprintf(buffer, "  X: %.3f  Y: %.3f  Z: %.3f\r\n",
+             mpu_physical.Gyro_X, mpu_physical.Gyro_Y, mpu_physical.Gyro_Z);
+      Usart_SendString(buffer);
+
+      sprintf(buffer, "温度: %.2f ℃\r\n", mpu_physical.Temperature);
+      Usart_SendString(buffer);
+
+      Usart_SendString("====================\r\n\r\n");
+    }
 
     if (dc > maxDc) {
       maxDc = dc;

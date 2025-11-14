@@ -140,46 +140,144 @@ void Buzzer_PlayTone(uint16_t frequency, uint16_t duration_ms)
 }
 
 /**
-  * @brief  播放开机音乐（约1秒）
+  * @brief  播放开机音乐 - "克苏鲁的降临"
   * @retval 无
-  * @note   邪恶恐怖、阴冷如雷霆的启动音效
+  * @note   宏大而充满压迫感，如同旧日支配者从深渊中苏醒
+  *         让凡人感受到自身的渺小，以及对抗神明的绝望与勇气
   */
 void Buzzer_PlayStartupMusic(void)
 {
-    // 邪恶启动音效 - 低沉震颤 + 雷霆般的高音冲击 + 阴冷结束
+    /* ═══════════════════════════════════════════════════════════
+     * 第一乐章：深渊的低语 (The Whisper from the Abyss)
+     * 极低音的缓慢震颤，如同古神在深海中的呼吸
+     * ═══════════════════════════════════════════════════════════ */
 
-    // 第一阶段：低沉震颤（阴冷前奏）
-    Buzzer_PlayTone(NOTE_C4, 40);    // 低音C - 震颤
-    HAL_Delay(5);
-    Buzzer_PlayTone(NOTE_C4, 40);    // 重复震颤
-    HAL_Delay(5);
-    Buzzer_PlayTone(NOTE_C4, 40);    // 第三次
-    HAL_Delay(15);                   // 短暂停顿
+    // 深渊的第一声回响 - 极低音C2，长而沉重
+    Buzzer_PlayTone(NOTE_C2, 300);
+    HAL_Delay(50);
 
-    // 第二阶段：快速上升半音阶（邪恶能量聚集）
-    Buzzer_PlayTone(NOTE_E4, 30);    // E4
-    HAL_Delay(5);
-    Buzzer_PlayTone(NOTE_G4, 30);    // G4
-    HAL_Delay(5);
-    Buzzer_PlayTone(NOTE_B4, 30);    // B4（不和谐音）
-    HAL_Delay(5);
+    // 不和谐的余音 - Eb2，制造不安
+    Buzzer_PlayTone(NOTE_Eb2, 250);
+    HAL_Delay(50);
 
-    // 第三阶段：雷霆冲击（高音爆发）
-    Buzzer_PlayTone(NOTE_E6, 150);   // 超高音E6 - 雷霆降临！
-    HAL_Delay(30);                   // 短暂静默
+    // 再次回响，更加沉重
+    Buzzer_PlayTone(NOTE_C2, 300);
+    HAL_Delay(100);  // 不规则停顿，增加不安感
 
-    // 第四阶段：快速下降（邪恶降临）
-    Buzzer_PlayTone(NOTE_C6, 50);    // C6
-    HAL_Delay(5);
-    Buzzer_PlayTone(NOTE_G5, 50);    // G5
-    HAL_Delay(5);
-    Buzzer_PlayTone(NOTE_D5, 80);    // D5 - 低沉结束
+    /* ═══════════════════════════════════════════════════════════
+     * 第二乐章：不可名状的咒语 (The Unspeakable Incantation)
+     * 使用三全音（魔鬼音程），制造极度不和谐的恐怖感
+     * ═══════════════════════════════════════════════════════════ */
 
-    // 第五阶段：最终震颤（阴冷余韵）
+    // C3 到 Gb3 的三全音 - 中世纪被称为"魔鬼的音程"
+    Buzzer_PlayTone(NOTE_C3, 180);
     HAL_Delay(20);
-    Buzzer_PlayTone(NOTE_C4, 60);    // 低音C - 邪恶完成
-    HAL_Delay(10);
-    Buzzer_PlayTone(NOTE_C4, 30);    // 最后一击
+    Buzzer_PlayTone(NOTE_Gb3, 180);
+    HAL_Delay(20);
+    Buzzer_PlayTone(NOTE_C3, 180);
+    HAL_Delay(20);
+    Buzzer_PlayTone(NOTE_Gb3, 200);  // 略长，增加压迫
+    HAL_Delay(80);
 
-    // 总时长约 40+5+40+5+40+15+30+5+30+5+30+5+150+30+50+5+50+5+80+20+60+10+30 = 740ms ≈ 1秒
+    /* ═══════════════════════════════════════════════════════════
+     * 第三乐章：恐惧的逼近 (The Approaching Horror)
+     * 音高和密度逐渐增加，如同不可名状之物正在靠近
+     * ═══════════════════════════════════════════════════════════ */
+
+    // 缓慢上升的半音阶，逐渐加快
+    Buzzer_PlayTone(NOTE_Eb3, 150);
+    HAL_Delay(15);
+    Buzzer_PlayTone(NOTE_E3, 140);
+    HAL_Delay(15);
+    Buzzer_PlayTone(NOTE_F3, 130);
+    HAL_Delay(10);
+    Buzzer_PlayTone(NOTE_Gb3, 120);
+    HAL_Delay(10);
+    Buzzer_PlayTone(NOTE_G3, 110);
+    HAL_Delay(10);
+    Buzzer_PlayTone(NOTE_Ab3, 100);
+    HAL_Delay(5);
+
+    /* ═══════════════════════════════════════════════════════════
+     * 第四乐章：克苏鲁的降临！(Cthulhu Rises!)
+     * 从深渊的低音到刺耳的高音，暴力的冲击
+     * 如同巨大的触手从海底猛然涌出
+     * ═══════════════════════════════════════════════════════════ */
+
+    HAL_Delay(150);  // 暴风雨前的宁静
+
+    // 第一击：低音到高音的快速扫弦
+    Buzzer_PlayTone(NOTE_C2, 80);
+    Buzzer_PlayTone(NOTE_C3, 80);
+    Buzzer_PlayTone(NOTE_C4, 80);
+    Buzzer_PlayTone(NOTE_C5, 120);
+
+    HAL_Delay(50);
+
+    // 第二击：更猛烈的冲击
+    Buzzer_PlayTone(NOTE_Db2, 70);
+    Buzzer_PlayTone(NOTE_Db3, 70);
+    Buzzer_PlayTone(NOTE_Db4, 70);
+    Buzzer_PlayTone(NOTE_Db5, 70);
+    Buzzer_PlayTone(NOTE_Db6, 150);  // 顶峰！
+
+    HAL_Delay(80);
+
+    /* ═══════════════════════════════════════════════════════════
+     * 第五乐章：神明的咆哮 (The Roar of the Ancient One)
+     * 多重不和谐音的混乱，如同世界在颤抖
+     * ═══════════════════════════════════════════════════════════ */
+
+    // 快速交替的不和谐音，制造混乱感
+    for(int i = 0; i < 3; i++)
+    {
+        Buzzer_PlayTone(NOTE_E5, 60);
+        Buzzer_PlayTone(NOTE_Bb4, 60);  // 三全音
+        Buzzer_PlayTone(NOTE_Gb5, 60);
+        Buzzer_PlayTone(NOTE_C5, 60);   // 三全音
+        HAL_Delay(20);
+    }
+
+    // 最终的高音咆哮
+    Buzzer_PlayTone(NOTE_G6, 200);  // 刺耳的超高音
+    HAL_Delay(100);
+
+    /* ═══════════════════════════════════════════════════════════
+     * 第六乐章：绝望的余韵 (The Echo of Despair)
+     * 缓慢降落回低音，但恐惧永远留在心中
+     * 你已见证了不可名状之物...
+     * ═══════════════════════════════════════════════════════════ */
+
+    // 从高处坠落
+    Buzzer_PlayTone(NOTE_E5, 120);
+    HAL_Delay(30);
+    Buzzer_PlayTone(NOTE_C5, 120);
+    HAL_Delay(30);
+    Buzzer_PlayTone(NOTE_Ab4, 120);
+    HAL_Delay(30);
+    Buzzer_PlayTone(NOTE_E4, 150);
+    HAL_Delay(40);
+    Buzzer_PlayTone(NOTE_C4, 150);
+    HAL_Delay(50);
+
+    // 最后的深渊回响
+    Buzzer_PlayTone(NOTE_C3, 250);
+    HAL_Delay(80);
+
+    // 不和谐的终结 - 三全音
+    Buzzer_PlayTone(NOTE_C3, 150);
+    HAL_Delay(20);
+    Buzzer_PlayTone(NOTE_Gb3, 150);
+    HAL_Delay(30);
+
+    // 深渊的最后一声叹息
+    Buzzer_PlayTone(NOTE_C2, 400);  // 长而深沉的结束
+
+    HAL_Delay(200);  // 余韵缭绕
+
+    /* 总时长约 4-5 秒
+     * 足以让使用者感受到来自深渊的压迫感
+     * Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn
+     * （在拉莱耶的宅邸中，长眠的克苏鲁候汝入梦）
+     */
 }

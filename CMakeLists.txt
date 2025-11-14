@@ -52,6 +52,8 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/bsp_adc_potentiometer.c
     Core/Src/bsp_debug_usart.c
     Core/Src/bsp_SysTick.c
+    Core/Src/i2c2.c
+    Core/Src/mpu6050.c
 )
 
 # Add include paths
